@@ -74,7 +74,7 @@ $CCXX $COPT -c -o input-common.o input-common.cpp
 $CCXX $COPT -c -o input-helpers.o input-helpers.cpp
 $CCXX $COPT -c -o input-rtlsdr.o input-rtlsdr.cpp
 $CCXX $COPT -c -o output.o output.cpp
-$CCXX $COPT -c -o config.o config.cpp -DWITH_RTLSDR -DNFM
+$CCXX $COPT -c -o config.o config.cpp
 $CCXX $COPT -c -o util.o util.cpp
 $CCXX $COPT -c -o mixer.o mixer.cpp
 # $CCXX -c -o pulse.o pulse.cpp # TODO: add pulse
