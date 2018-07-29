@@ -4,3 +4,4 @@
 * [[Unpack]]
 * [[Patch]]
 * [[Configure and make]]
+* [[Running]]
