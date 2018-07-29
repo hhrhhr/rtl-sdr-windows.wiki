@@ -4,7 +4,6 @@ Let's begin.
 
 # Table of content
 
-* [[Home]]
 * [[Prepare]]
 * [[Download]]
 * [[Unpack]]
