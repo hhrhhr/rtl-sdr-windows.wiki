@@ -16,6 +16,7 @@ unzip -q $W_DL/dlfcn-win32.zip
 unzip -q $W_DL/RTLSDR-Airband.zip
 
 # rename to short names
+mv lame-* lame
 mv fftw-* fftw3
 mv vorbis-* vorbis
 mv ogg-* ogg
