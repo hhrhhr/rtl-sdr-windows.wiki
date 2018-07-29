@@ -9,3 +9,4 @@ Let's begin.
 * [[Unpack]]
 * [[Patch]]
 * [[Configure and make]]
+* [[Running]]
