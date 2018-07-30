@@ -64,35 +64,8 @@ cd $W_SRC/dlfcn-win32
 make && make install
 ````
 
-# Configure and make RTLSDR-Airband
-
-I'm not very strong in the Makefile-s, so it's just a step-by-step compilation. Configs and executables will be in the same directory. Targets _WITH_MIRISDR_, _WITH_SOAPYSDR_ not checked, PULSE is WiP.
-
-````
-# dirty hack
-cp $W_PATCH/syslog.h $W_PREFIX/include
-# make
-CCXX="$CROSS-g++ -O3 -I$W_PREFIX/include -DDEBUG=0"
-COPT="-DWITH_RTLSDR -DNFM -DPULSE_ -DWITH_MIRISDR_ -DWITH_SOAPYSDR_"
-$CCXX $COPT -DSYSCONFDIR=\".\" -march=native -c -o rtl_airband.o rtl_airband.cpp
-$CCXX $COPT -c -o input-common.o input-common.cpp
-$CCXX $COPT -c -o input-helpers.o input-helpers.cpp
-$CCXX $COPT -c -o input-rtlsdr.o input-rtlsdr.cpp
-$CCXX $COPT -c -o output.o output.cpp
-$CCXX $COPT -c -o config.o config.cpp
-$CCXX $COPT -c -o util.o util.cpp
-$CCXX $COPT -c -o mixer.o mixer.cpp
-# $CCXX -c -o pulse.o pulse.cpp # TODO: add pulse
-$CCXX -s rtl_airband.o input-common.o input-helpers.o input-rtlsdr.o output.o \
-config.o util.o mixer.o -o rtl_airband.exe \
--pthread -L$W_PREFIX/lib -lconfig++ -lshout -lmp3lame -lrtlsdr -ldl -lfftw3f
-# install
-install rtl_airband.exe $W_PREFIX/bin
-install config/basic_multichannel.conf $W_PREFIX/bin
-rm $W_PREFIX/include/syslog.h
-````
-
 # Configure and make Pulseaudio
+
 ````
 # out-of-source build
 
@@ -101,12 +74,13 @@ cd $W_BUILD/libtool && $W_SRC/libtool/configure --build=$CROSS --host=$CROSS \
 make && make install-strip
 
 # build without ogg, vorbis and FLAC support
-cd $W_BUILD/libsndfile && $W_SRC/libsndfile/configure --build=$BUILD --host=$CROSS 
---prefix=$W_PREFIX --disable-static --enable-shared --disable-full-suite
+cd $W_BUILD/libsndfile && $W_SRC/libsndfile/configure --build=$BUILD --host=$CROSS --prefix=$W_PREFIX \
+--disable-static --enable-shared --disable-full-suite
 make && make install-strip
 
-# configure for installation in /_mingw_ directory
-cd $W_BUILD/pulse && $W_SRC/pulse/configure --build=$BUILD --host=$CROSS --prefix=/_mingw_ \
+
+# configure for installation in "/." directory
+cd $W_BUILD/pulse && $W_SRC/pulse/configure --host=$CROSS --prefix=/. \
 --enable-waveout --disable-nls --disable-rpath --disable-memfd --disable-x11 --disable-tests \
 --disable-oss-output --disable-oss-wrapper --disable-coreaudio-output --disable-alsa \
 --disable-esound --disable-solaris --disable-glib2 --disable-gtk3 --disable-gsettings \
@@ -120,25 +94,47 @@ cd $W_BUILD/pulse && $W_SRC/pulse/configure --build=$BUILD --host=$CROSS --prefi
 CFLAGS="-I$W_PREFIX/include -D__USE_MINGW_ANSI_STDIO" LDFLAGS=-L$W_PREFIX/lib \
 PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig
 
-# try to change hardcoded paths
-cp config.status config.status.bak
-sed -i 's/\/_mingw_/\./' config.status
-sed -i 's/lib\/pulse-12.2/bin/' config.status
-sed -i 's/var\/lib\/pulse/var/' config.status
-sed -i 's/var\/run\/pulse/var/' config.status
-sed -i 's/etc\/pulse/etc/' config.status
-./config.status
+make make -j$PNUM
+make DESTDIR=$W install-strip
 
-sed -i 's/-rpath $(modlibexecdir)//' src/Makefile
-sed -i 's/-rpath $(libdir)//' src/Makefile
-sed -i 's/-rpath $(commonlibdir)//' src/Makefile
-sed -i 's/-rpath $(pkglibdir)//' src/Makefile
+cd $W_PULSE/bin
+cp $W_PREFIX/bin/libsndfile-1.dll .
+mv ../lib/bin/*.dll .
+mv ../lib/pulse-12.2/bin/*.dll .
 
-# manual comment these strings in src/Makefile
-## am_module_waveout_la_rpath = -rpath \
-##	$(modlibexecdir)
+# check "pulseaudio.exe --help"         -> OK
+# check "pulseaudio.exe --dump-conf"    -> OK
+````
 
-make -j$PNUM && make install-strip
+# Configure and make RTLSDR-Airband
 
-...TBC...
+I'm not very strong in the Makefile-s, so it's just a step-by-step compilation. Targets _WITH_MIRISDR_, _WITH_SOAPYSDR_ not tested.
+
+````
+# dirty hack
+cp $W_PATCH/syslog.h $W_PREFIX/include
+
+# make
+cd $W_SRC/RTLSDR-Airband
+CCXX="$CROSS-g++ -O3 -I$W_PREFIX/include -I$W_PULSE/include -DDEBUG=0"
+COPT="-DWITH_RTLSDR -DNFM_ -DPULSE -DWITH_MIRISDR_ -DWITH_SOAPYSDR_"
+CCLIBS="-pthread -L$W_PREFIX/lib -lconfig++ -lshout -lmp3lame -lrtlsdr -ldl -lfftw3f \
+-L$W_PULSE/lib -lpulse"
+
+$CCXX $COPT -DSYSCONFDIR=\".\" -march=native -c -o rtl_airband.o rtl_airband.cpp
+$CCXX $COPT -c -o input-common.o input-common.cpp
+$CCXX $COPT -c -o input-helpers.o input-helpers.cpp
+$CCXX $COPT -c -o input-rtlsdr.o input-rtlsdr.cpp
+$CCXX $COPT -c -o output.o output.cpp
+$CCXX $COPT -c -o config.o config.cpp
+$CCXX $COPT -c -o util.o util.cpp
+$CCXX $COPT -c -o mixer.o mixer.cpp
+$CCXX $COPT -c -o pulse.o pulse.cpp
+$CCXX -s rtl_airband.o input-common.o input-helpers.o input-rtlsdr.o output.o \
+config.o util.o mixer.o pulse.o -o rtl_airband.exe $CCLIBS
+
+# install
+install rtl_airband.exe $W_PREFIX/bin
+install config/basic_multichannel.conf $W_PREFIX/bin
+rm $W_PREFIX/include/syslog.h
 ````
