@@ -12,6 +12,10 @@ dl_list=(\
 "rtl-sdr.zip"        "https://github.com/osmocom/rtl-sdr/archive/9047eef701f50d8bc4748233a31d65a0519ed86c.zip" \
 "dlfcn-win32.zip"    "https://github.com/dlfcn-win32/dlfcn-win32/archive/f1acf5d2fe8af6095e0f3a3061af9c23712651fd.zip" \
 "RTLSDR-Airband.zip" "https://github.com/szpajder/RTLSDR-Airband/archive/1596e472d0d08953640f050cae798c2e83361d41.zip" \
+\
+"libtool.tgz"        "http://ftpmirror.gnu.org/libtool/libtool-2.4.6.tar.gz" \
+"libsndfile.zip"     "https://github.com/erikd/libsndfile/archive/7ea3f9d8746000cc82c016d0b5d48452bb80e9fe.zip" \
+"pulse.tgz"          "https://freedesktop.org/software/pulseaudio/releases/pulseaudio-12.2.tar.gz" \
 )
 
 idx=0
