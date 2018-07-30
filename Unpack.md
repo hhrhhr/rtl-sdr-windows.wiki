@@ -4,7 +4,6 @@ cd $W_SRC
 # unpack
 tar xfz $W_DL/lame.tgz
 tar xfz $W_DL/fftw.tgz
-tar xfv $W_DL/pulse.tgz
 unzip -q $W_DL/vorbis.zip
 unzip -q $W_DL/ogg.zip
 unzip -q $W_DL/libshout.zip
@@ -16,10 +15,13 @@ unzip -q $W_DL/rtl-sdr.zip
 unzip -q $W_DL/dlfcn-win32.zip
 unzip -q $W_DL/RTLSDR-Airband.zip
 
+tar xfz $W_DL/libtool.tgz
+unzip -q $W_DL/libsndfile.zip
+tar xfv $W_DL/pulse.tgz
+
 # rename to short names
 mv lame-* lame
 mv fftw-* fftw3
-mv pulseaudio-* pulse
 mv vorbis-* vorbis
 mv ogg-* ogg
 mv Icecast-libshout-* libshout
@@ -30,6 +32,10 @@ mv libusb-* libusb
 mv rtl-sdr-* rtl-sdr
 mv dlfcn-win32-* dlfcn-win32
 mv RTLSDR-Airband-* RTLSDR-Airband
+
+mv libtool-* libtool
+mv libsndfile-* libsndfile
+mv pulseaudio-* pulse
 
 # 'git submodule' ;)
 rmdir libshout/m4
