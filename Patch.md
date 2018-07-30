@@ -10,8 +10,6 @@ Patch for _liblame_ fix error:
 
 Patch for RTLSDR-Airband fix many things.
 
-````syslog.h```` is fake header, as there is no sense in implementing a full-featured syslog replacement in Windows, just a file log.
-
 # Patches
 
 ````
@@ -19,7 +17,4 @@ patch -u -d $W_SRC/lame/ include/libmp3lame.sym $W_PATCH/1-lame.patch
 patch -u -d $W_SRC/libshout/ src/Makefile.am $W_PATCH/2-shout.patch
 patch -u -d $W_SRC/rtl-sdr src/Makefile.am $W_PATCH/3-rtl-sdr.patch
 patch -u -d $W_SRC/RTLSDR-Airband -p1 < $W_PATCH/4-rtlsdr_airband.patch
-
-mkdir -p $W_PREFIX/include
-cp $W_PATCH/syslog.h $W_PREFIX/include
 ````
