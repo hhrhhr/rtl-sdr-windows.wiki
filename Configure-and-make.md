@@ -3,6 +3,8 @@
 ````
 cd $W_SRC/ogg/ && ./autogen.sh
 cd $W_SRC/vorbis/ && ./autogen.sh
+cd $W_SRC/speex/ && ./autogen.sh
+cd $W_SRC/speexdsp && ./autogen.sh
 cd $W_SRC/libshout/ && ./autogen.sh
 cd $W_SRC/libconfig/ && autoreconf
 cd $W_SRC/libusb/ && ./bootstrap.sh
@@ -12,7 +14,7 @@ cd $W_SRC/libsndfile/ && ./autogen.sh
 # cd $W_SRC/pulse && NOCONFIGURE=1 ./bootstrap.sh
 
 cd $W_BUILD
-mkdir lame ogg vorbis libshout libconfig fftw3 libusb rtl-sdr pulse libtool libsndfile
+mkdir lame ogg vorbis speex speexdsp libshout libconfig fftw3 libusb rtl-sdr pulse libtool libsndfile
 PNUM=$(grep -c ^processor /proc/cpuinfo)
 ````
 
@@ -20,9 +22,16 @@ PNUM=$(grep -c ^processor /proc/cpuinfo)
 
 ````
 # out-of-source build
+cd $W_BUILD/fftw3 && $W_SRC/fftw3/configure --build=$BUILD --host=$CROSS \
+--prefix=$W_PREFIX --disable-maintainer-mode --enable-shared --disable-static \
+--enable-threads --with-combined-threads --disable-doc --enable-float \
+--enable-sse --enable-sse2 --enable-avx --enable-avx2 --disable-fortran \
+--with-our-malloc
+make -j$PNUM && make install-strip
+
 cd $W_BUILD/lame && $W_SRC/lame/configure --build=$BUILD --host=$CROSS \
---prefix=$W_PREFIX --disable-maintainer-mode --enable-nasm --disable-frontend \
---disable-gtktest --disable-analyzer-hooks --disable-static
+--prefix=$W_PREFIX --disable-maintainer-mode --enable-nasm --disable-rpath \
+--disable-frontend --disable-gtktest --disable-analyzer-hooks --disable-static
 make -j$PNUM && make install-strip
 
 cd $W_BUILD/ogg && $W_SRC/ogg/configure --build=$BUILD --host=$CROSS --prefix=$W_PREFIX \
@@ -34,9 +43,21 @@ cd $W_BUILD/vorbis && $W_SRC/vorbis/configure --build=$BUILD --host=$CROSS \
 CFLAGS=-I$W_PREFIX/include LDFLAGS=-L$W_PREFIX/lib
 make -j$PNUM && make install-strip
 
+cd $W_BUILD/speexdsp && $W_SRC/speexdsp/configure --build=$BUILD --host=$CROSS \
+--prefix=$W_PREFIX --disable-maintainer-mode --disable-static --enable-sse \
+--disable-examples --with-fft=smallft PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig \
+CFLAGS=-msse2
+make -j$PNUM && make install-strip
+
+cd $W_BUILD/speex && $W_SRC/speex/configure --build=$BUILD --host=$CROSS \
+--prefix=$W_PREFIX --disable-maintainer-mode --disable-static --enable-sse \
+--disable-binaries --with-fft=smallft --enable-vorbis-psy \
+PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig CFLAGS=-msse2
+make -j$PNUM && make install-strip
+
 cd $W_BUILD/libshout && $W_SRC/libshout/configure --build=$BUILD --host=$CROSS \
---prefix=$W_PREFIX --disable-static --disable-theora --disable-speex \
-CFLAGS=-I$W_PREFIX/include LDFLAGS=-L$W_PREFIX/lib LIBS=-logg
+--prefix=$W_PREFIX --disable-static --disable-theora \
+PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig LIBS="-L$W_PREFIX/lib -logg"
 make -j$PNUM && make install-strip
 
 cd $W_BUILD/libconfig && $W_SRC/libconfig/configure --build=$BUILD --host=$CROSS \
@@ -50,14 +71,6 @@ make -j$PNUM && make install-strip
 cd $W_BUILD/rtl-sdr && $W_SRC/rtl-sdr/configure --build=$BUILD --host=$CROSS --prefix=$W_PREFIX --disable-static CFLAGS=-I$W_PREFIX/include LDFLAGS=-L$W_PREFIX/lib LIBS=-lws2_32
 make -j$PNUM && make install-strip
 
-# long time build...
-cd $W_BUILD/fftw3 && $W_SRC/fftw3/configure --build=$BUILD --host=$CROSS \
---prefix=$W_PREFIX --disable-maintainer-mode --enable-shared --disable-static \
---enable-threads --with-combined-threads --disable-doc --enable-float \
---enable-sse --enable-sse2 --enable-avx --enable-avx2 --disable-fortran \
---with-our-malloc
-make -j$PNUM && make install-strip
-
 # in-source build
 cd $W_SRC/dlfcn-win32
 ./configure --cross-prefix=$CROSS- --prefix=$W_PREFIX \
@@ -69,41 +82,40 @@ make && make install
 
 ````
 # out-of-source build
-
 cd $W_BUILD/libtool && $W_SRC/libtool/configure --build=$BUILD --host=$CROSS \
 --prefix=$W_PREFIX --disable-static
 make && make install-strip
 
 # build without ogg, vorbis and FLAC support
-cd $W_BUILD/libsndfile && $W_SRC/libsndfile/configure --build=$BUILD --host=$CROSS --prefix=$W_PREFIX \
---disable-static --enable-shared --disable-full-suite
+cd $W_BUILD/libsndfile && $W_SRC/libsndfile/configure --build=$BUILD --host=$CROSS \
+--prefix=$W_PREFIX --disable-static --disable-sqlite --disable-alsa --disable-full-suite
 make && make install-strip
 
 
 # configure for installation in "/." directory
-cd $W_BUILD/pulse && $W_SRC/pulse/configure --build=$BUILD --host=$CROSS --prefix=/. \
---enable-waveout --disable-nls --disable-rpath --disable-memfd --disable-x11 --disable-tests \
---disable-oss-output --disable-oss-wrapper --disable-coreaudio-output --disable-alsa \
---disable-esound --disable-solaris --disable-glib2 --disable-gtk3 --disable-gsettings \
---disable-gconf --disable-schemas-compile --disable-avahi --disable-jack --disable-asyncns \
---disable-tcpwrap --disable-lirc --disable-dbus --disable-bluez4 --disable-bluez5 \
---disable-bluez5-ofono-headset --disable-bluez5-native-headset --disable-udev \
---disable-hal-compat --disable-ipv6 --disable-openssl --disable-systemd-daemon \
---disable-systemd-login --disable-systemd-journal --disable-manpages \
---disable-default-build-tests --disable-legacy-database-entry-format \
---disable-force-preopen --without-fftw --without-speex --without-soxr \
-CFLAGS="-I$W_PREFIX/include -D__USE_MINGW_ANSI_STDIO=1" LDFLAGS=-L$W_PREFIX/lib \
-PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig
-make -j$PNUM
-
-# install to our local directory
-make DESTDIR=$W_PULSE install-strip
+cd $W_BUILD/pulse && $W_SRC/pulse/configure --build=$BUILD --host=$CROSS --prefix=$W_PULSE \
+--enable-waveout --enable-adrian-aec --with-speex --disable-nls --disable-rpath \
+--disable-static --disable-memfd --disable-x11 --disable-tests --disable-oss-output \
+--disable-oss-wrapper --disable-coreaudio-output --disable-alsa --disable-esound \
+--disable-solaris --disable-glib2 --disable-gtk3 --disable-gsettings --disable-gconf \
+--disable-schemas-compile --disable-avahi --disable-jack --disable-asyncns \
+--disable-tcpwrap --disable-lirc --disable-dbus --disable-bluez4 \
+--disable-bluez5 --disable-bluez5-ofono-headset --disable-bluez5-native-headset \
+--disable-udev --disable-hal-compat --disable-ipv6 --disable-openssl \
+--disable-systemd-daemon --disable-systemd-login --disable-systemd-journal \
+--disable-manpages --disable-default-build-tests --disable-legacy-database-entry-format \
+--disable-force-preopen --without-fftw --without-soxr \
+CFLAGS="-I$W_PREFIX/include -D__USE_MINGW_ANSI_STDIO" LDFLAGS=-L$W_PREFIX/lib PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig
+make -j$PNUM && make install-strip
 
 cd $W_PULSE/bin
-cp $W_PREFIX/bin/libltdl-7.dll .
-cp $W_PREFIX/bin/libsndfile-1.dll .
 mv ../lib/bin/*.dll .
 mv ../lib/pulse-12.2/bin/*.dll .
+# mkdir module && mv ../lib/pulse-12.2/modules/*.dll module/
+cp $W_PREFIX/bin/libltdl-7.dll .
+cp $W_PREFIX/bin/libspeexdsp-1.dll .
+cp $W_PREFIX/bin/libsndfile-1.dll .
+
 cd $W_PREFIX/bin
 cp $W_PULSE/bin/libpulse-0.dll .
 cp $W_PULSE/bin/libpulsecommon-12.2.dll .
