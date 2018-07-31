@@ -20,41 +20,42 @@ PNUM=$(grep -c ^processor /proc/cpuinfo)
 
 ````
 # out-of-source build
-cd $W_BUILD/lame && $W_SRC/lame/configure --build=$CROSS --host=$CROSS \
+cd $W_BUILD/lame && $W_SRC/lame/configure --build=$BUILD --host=$CROSS \
 --prefix=$W_PREFIX --disable-maintainer-mode --enable-nasm --disable-frontend \
 --disable-gtktest --disable-analyzer-hooks --disable-static
 make -j$PNUM && make install-strip
 
-cd $W_BUILD/ogg && $W_SRC/ogg/configure --build=$CROSS --host=$CROSS --prefix=$W_PREFIX \
+cd $W_BUILD/ogg && $W_SRC/ogg/configure --build=$BUILD --host=$CROSS --prefix=$W_PREFIX \
 --disable-maintainer-mode --disable-static
 make -j$PNUM && make install-strip
 
-cd $W_BUILD/vorbis && $W_SRC/vorbis/configure --build=$CROSS --host=$CROSS \
---prefix=$W_PREFIX --disable-maintainer-mode --disable-static
+cd $W_BUILD/vorbis && $W_SRC/vorbis/configure --build=$BUILD --host=$CROSS \
+--prefix=$W_PREFIX --disable-maintainer-mode --disable-static \
+CFLAGS=-I$W_PREFIX/include LDFLAGS=-L$W_PREFIX/lib
 make -j$PNUM && make install-strip
 
-cd $W_BUILD/libshout && $W_SRC/libshout/configure --build=$CROSS --host=$CROSS \
---prefix=$W_PREFIX
+cd $W_BUILD/libshout && $W_SRC/libshout/configure --build=$BUILD --host=$CROSS \
+--prefix=$W_PREFIX --disable-static --disable-theora --disable-speex \
+CFLAGS=-I$W_PREFIX/include LDFLAGS=-L$W_PREFIX/lib LIBS=-logg
 make -j$PNUM && make install-strip
 
-cd $W_BUILD/libconfig && $W_SRC/libconfig/configure --build=$CROSS --host=$CROSS \
---prefix=$w_PREFIX --disable-static --disable-examples
+cd $W_BUILD/libconfig && $W_SRC/libconfig/configure --build=$BUILD --host=$CROSS \
+--prefix=$W_PREFIX --disable-static --disable-examples
 make -j$PNUM && make install-strip
 
-cd $W_BUILD/libusb && $W_SRC/libusb/configure --build=$CROSS --host=$CROSS \
+cd $W_BUILD/libusb && $W_SRC/libusb/configure --build=$BUILD --host=$CROSS \
 --prefix=$W_PREFIX --disable-log --disable-static
 make -j$PNUM && make install-strip
 
-cd $W_BUILD/rtl-sdr && $W_SRC/rtl-sdr/configure --build=$CROSS --host=$CROSS \
---prefix=$W_PREFIX --disable-static PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig \
-LIBS=-lws2_32
+cd $W_BUILD/rtl-sdr && $W_SRC/rtl-sdr/configure --build=$BUILD --host=$CROSS --prefix=$W_PREFIX --disable-static CFLAGS=-I$W_PREFIX/include LDFLAGS=-L$W_PREFIX/lib LIBS=-lws2_32
 make -j$PNUM && make install-strip
 
 # long time build...
-cd $W_BUILD/fftw3 && $W_SRC/fftw3/configure --build=$CROSS --host=$CROSS \
+cd $W_BUILD/fftw3 && $W_SRC/fftw3/configure --build=$BUILD --host=$CROSS \
 --prefix=$W_PREFIX --disable-maintainer-mode --enable-shared --disable-static \
 --enable-threads --with-combined-threads --disable-doc --enable-float \
---enable-sse2 --enable-avx2 --disable-fortran --with-our-malloc
+--enable-sse --enable-sse2 --enable-avx --enable-avx2 --disable-fortran \
+--with-our-malloc
 make -j$PNUM && make install-strip
 
 # in-source build
@@ -69,7 +70,7 @@ make && make install
 ````
 # out-of-source build
 
-cd $W_BUILD/libtool && $W_SRC/libtool/configure --build=$CROSS --host=$CROSS \
+cd $W_BUILD/libtool && $W_SRC/libtool/configure --build=$BUILD --host=$CROSS \
 --prefix=$W_PREFIX --disable-static
 make && make install-strip
 
@@ -80,7 +81,7 @@ make && make install-strip
 
 
 # configure for installation in "/." directory
-cd $W_BUILD/pulse && $W_SRC/pulse/configure --host=$CROSS --prefix=/. \
+cd $W_BUILD/pulse && $W_SRC/pulse/configure --build=$BUILD --host=$CROSS --prefix=/. \
 --enable-waveout --disable-nls --disable-rpath --disable-memfd --disable-x11 --disable-tests \
 --disable-oss-output --disable-oss-wrapper --disable-coreaudio-output --disable-alsa \
 --disable-esound --disable-solaris --disable-glib2 --disable-gtk3 --disable-gsettings \
@@ -89,13 +90,13 @@ cd $W_BUILD/pulse && $W_SRC/pulse/configure --host=$CROSS --prefix=/. \
 --disable-bluez5-ofono-headset --disable-bluez5-native-headset --disable-udev \
 --disable-hal-compat --disable-ipv6 --disable-openssl --disable-systemd-daemon \
 --disable-systemd-login --disable-systemd-journal --disable-manpages \
---disable-default-build-tests --disable-legacy-database-entry-format --enable-force-preopen \
---without-fftw --without-speex --without-soxr \
-CFLAGS="-I$W_PREFIX/include -D__USE_MINGW_ANSI_STDIO" LDFLAGS=-L$W_PREFIX/lib \
+--disable-default-build-tests --disable-legacy-database-entry-format \
+--enable-force-preopen --without-fftw --without-speex --without-soxr \
+CFLAGS="-I$W_PREFIX/include -D__USE_MINGW_ANSI_STDIO=1" LDFLAGS=-L$W_PREFIX/lib \
 PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig
 
 make make -j$PNUM
-make DESTDIR=$W install-strip
+make DESTDIR=$W_PULSE install-strip
 
 cd $W_PULSE/bin
 cp $W_PREFIX/bin/libsndfile-1.dll .
