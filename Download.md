@@ -5,6 +5,7 @@ dl_list=(\
 "vorbis.zip"         "https://github.com/xiph/vorbis/archive/ea8b03fce93444cb3cf0131909e15b4f8856e863.zip" \
 "ogg.zip"            "https://github.com/xiph/ogg/archive/bc82844df068429d209e909da47b1f730b53b689.zip" \
 "speex.zip"          "https://github.com/xiph/speex/archive/0c0212158818362127d6c6f42f5aa53d33a61fbf.zip" \
+"speexdsp.zip"       "https://github.com/xiph/speexdsp/archive/8ce055a3d2d794a1b013ce4dd23538f798a6c9f2.zip" \
 "libshout.zip"       "https://github.com/xiph/Icecast-libshout/archive/062373684bdeedf72d5432b0d247f459cb7fc285.zip" \
 "Icecast-m4.zip"     "https://github.com/xiph/Icecast-m4/archive/2fc2005725541137820d6f8ce09c34bbcae69340.zip" \
 "Icecast-common.zip" "https://github.com/xiph/Icecast-common/archive/dd0cfacb611e4036f6d02d2cba96b49d790017e0.zip" \
