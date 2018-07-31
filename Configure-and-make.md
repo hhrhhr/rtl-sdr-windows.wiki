@@ -94,14 +94,18 @@ cd $W_BUILD/pulse && $W_SRC/pulse/configure --build=$BUILD --host=$CROSS --prefi
 --enable-force-preopen --without-fftw --without-speex --without-soxr \
 CFLAGS="-I$W_PREFIX/include -D__USE_MINGW_ANSI_STDIO=1" LDFLAGS=-L$W_PREFIX/lib \
 PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig
-
 make make -j$PNUM
+
+# install to our local directory
 make DESTDIR=$W_PULSE install-strip
 
 cd $W_PULSE/bin
 cp $W_PREFIX/bin/libsndfile-1.dll .
 mv ../lib/bin/*.dll .
 mv ../lib/pulse-12.2/bin/*.dll .
+cd $W_PREFIX/bin
+cp $W_PULSE/bin/libpulse-0.dll .
+cp $W_PULSE/bin/libpulsecommon-12.2.dll .
 
 # check "pulseaudio.exe --help"         -> OK
 # check "pulseaudio.exe --dump-conf"    -> OK
@@ -109,7 +113,7 @@ mv ../lib/pulse-12.2/bin/*.dll .
 
 # Configure and make RTLSDR-Airband
 
-I'm not very strong in the Makefile-s, so it's just a step-by-step compilation. Targets _WITH_MIRISDR_, _WITH_SOAPYSDR_ not tested.
+I'm not very strong in the Makefile-s, so it's just a step-by-step compilation. Targets _WITH_MIRISDR_, _WITH_SOAPYSDR_ is not tested.
 
 ````
 # dirty hack
