@@ -91,15 +91,16 @@ cd $W_BUILD/pulse && $W_SRC/pulse/configure --build=$BUILD --host=$CROSS --prefi
 --disable-hal-compat --disable-ipv6 --disable-openssl --disable-systemd-daemon \
 --disable-systemd-login --disable-systemd-journal --disable-manpages \
 --disable-default-build-tests --disable-legacy-database-entry-format \
---enable-force-preopen --without-fftw --without-speex --without-soxr \
+--disable-force-preopen --without-fftw --without-speex --without-soxr \
 CFLAGS="-I$W_PREFIX/include -D__USE_MINGW_ANSI_STDIO=1" LDFLAGS=-L$W_PREFIX/lib \
 PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig
-make make -j$PNUM
+make -j$PNUM
 
 # install to our local directory
 make DESTDIR=$W_PULSE install-strip
 
 cd $W_PULSE/bin
+cp $W_PREFIX/bin/libltdl-7.dll .
 cp $W_PREFIX/bin/libsndfile-1.dll .
 mv ../lib/bin/*.dll .
 mv ../lib/pulse-12.2/bin/*.dll .
