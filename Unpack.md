@@ -7,6 +7,7 @@ tar xfz $W_DL/fftw.tgz
 unzip -q $W_DL/vorbis.zip
 unzip -q $W_DL/ogg.zip
 unzip -q $W_DL/speex.zip
+unzip -q $W_DL/speexdsp.zip
 unzip -q $W_DL/libshout.zip
 unzip -q $W_DL/Icecast-m4.zip
 unzip -q $W_DL/Icecast-common.zip
@@ -26,6 +27,7 @@ mv fftw-* fftw3
 mv vorbis-* vorbis
 mv ogg-* ogg
 mv speex-* speex
+mv speexdsp-* speexdsp
 mv Icecast-libshout-* libshout
 mv Icecast-common-* common
 mv Icecast-m4-* m4
