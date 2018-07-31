@@ -10,6 +10,8 @@ Patch for _liblame_ fix error:
 
 Patch for RTLSDR-Airband fix many things.
 
+Patch for speexdsp add library link to fftw3.
+
 # Patches
 
 ````
@@ -17,4 +19,5 @@ patch -u -d $W_SRC/lame/ include/libmp3lame.sym $W_PATCH/1-lame.patch
 patch -u -d $W_SRC/libshout/ src/Makefile.am $W_PATCH/2-shout.patch
 patch -u -d $W_SRC/rtl-sdr src/Makefile.am $W_PATCH/3-rtl-sdr.patch
 patch -u -d $W_SRC/RTLSDR-Airband -p1 < $W_PATCH/4-rtlsdr_airband.patch
+patch -u -d $W_SRC/speexdsp/ libspeexdsp/Makefile.am $W_PATCH/5-speexdsp.patch
 ````
