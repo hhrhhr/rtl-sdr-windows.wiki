@@ -1,5 +1,9 @@
+```
+# for libconfig
+sudo apt install texinfo
+# ...
+````
 Run from top level of repository. Check for ````$BUILD```` and ````$CROSS````.
-
 ````
 # vars
 export BUILD=x86_64-linux-gnu
