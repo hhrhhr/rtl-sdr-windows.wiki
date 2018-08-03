@@ -2,6 +2,7 @@
 dl_list=(\
 "lame.tgz"           "https://sourceforge.net/projects/lame/files/lame/3.100/lame-3.100.tar.gz" \
 "fftw.tgz"           "http://www.fftw.org/fftw-3.3.8.tar.gz" \
+"gdbm.tgz"           "ftp://ftp.gnu.org/gnu/gdbm/gdbm-1.17.tar.gz"\
 "vorbis.zip"         "https://github.com/xiph/vorbis/archive/ea8b03fce93444cb3cf0131909e15b4f8856e863.zip" \
 "ogg.zip"            "https://github.com/xiph/ogg/archive/bc82844df068429d209e909da47b1f730b53b689.zip" \
 "speex.zip"          "https://github.com/xiph/speex/archive/0c0212158818362127d6c6f42f5aa53d33a61fbf.zip" \
