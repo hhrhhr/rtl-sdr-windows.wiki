@@ -1,6 +1,6 @@
 # Bootstrap libs
 
-````
+```shell
 cd $W_SRC/ogg/ && ./autogen.sh
 cd $W_SRC/vorbis/ && ./autogen.sh
 cd $W_SRC/speex/ && ./autogen.sh
@@ -17,11 +17,11 @@ cd $W_SRC/libsndfile/ && ./autogen.sh
 cd $W_BUILD
 mkdir lame ogg vorbis speex speexdsp libshout libconfig fftw3 libusb rtl-sdr pulse libtool libsndfile
 PNUM=$(grep -c ^processor /proc/cpuinfo)
-````
+```
 
 # Configure and make libs
 
-````
+```shell
 # out-of-source build
 cd $W_BUILD/fftw3 && $W_SRC/fftw3/configure --build=$BUILD --host=$CROSS \
 --prefix=$W_PREFIX --disable-maintainer-mode --enable-shared --disable-static \
@@ -77,11 +77,11 @@ cd $W_SRC/dlfcn-win32
 ./configure --cross-prefix=$CROSS- --prefix=$W_PREFIX \
 --enable-shared --disable-static
 make && make install
-````
+```
 
 # Configure and make Pulseaudio
 
-````
+```shell
 # out-of-source build
 
 # GDBM <checked>
@@ -132,13 +132,13 @@ cp $W_PULSE/bin/libpulsecommon-12.2.dll .
 
 # check "pulseaudio.exe --help"         -> OK
 # check "pulseaudio.exe --dump-conf"    -> OK
-````
+```
 
 # Configure and make RTLSDR-Airband
 
 I'm not very strong in the Makefile-s, so it's just a step-by-step compilation. Targets _WITH_MIRISDR_, _WITH_SOAPYSDR_ is not tested.
 
-````
+```shell
 # dirty hack
 cp $W_PATCH/syslog.h $W_PREFIX/include
 
@@ -165,4 +165,4 @@ config.o util.o mixer.o pulse.o -o rtl_airband.exe $CCLIBS
 install rtl_airband.exe $W_PREFIX/bin
 install config/basic_multichannel.conf $W_PREFIX/bin
 rm $W_PREFIX/include/syslog.h
-````
+```
