@@ -1,10 +1,10 @@
-```
+```shell
 # for libconfig
 sudo apt install texinfo
 # ...
-````
+```
 Run from top level of repository. Check for ````$BUILD```` and ````$CROSS````.
-````
+```shell
 # vars
 export BUILD=x86_64-linux-gnu
 export CROSS=i686-w64-mingw32
@@ -30,4 +30,4 @@ $CROSS-strip ./*.dll
 
 # dup it for Pulseaudio install
 cp ./*.dll $W_PULSE/bin
-````
+```
