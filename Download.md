@@ -1,4 +1,4 @@
-````
+```shell
 dl_list=(\
 "lame.tgz"           "https://sourceforge.net/projects/lame/files/lame/3.100/lame-3.100.tar.gz" \
 "fftw.tgz"           "http://www.fftw.org/fftw-3.3.8.tar.gz" \
@@ -27,4 +27,4 @@ do
     wget -O $W_DL/${dl_list[$idx]} ${dl_list[$idx+1]}
     idx=$(($idx+2))
 done
-````
+```
