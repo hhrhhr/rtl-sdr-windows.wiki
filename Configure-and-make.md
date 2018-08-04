@@ -10,6 +10,7 @@ cd $W_SRC/libconfig/ && autoreconf
 cd $W_SRC/libusb/ && ./bootstrap.sh
 cd $W_SRC/rtl-sdr && autoreconf -i
 
+cd $W_SRC/gdbm/ && autoreconf -i
 cd $W_SRC/libsndfile/ && ./autogen.sh
 # cd $W_SRC/pulse && NOCONFIGURE=1 ./bootstrap.sh
 
@@ -82,19 +83,27 @@ make && make install
 
 ````
 # out-of-source build
+
+# GDBM <checked>
+cd $W_BUILD/gdbm && $W_SRC/gdbm/configure ---build=$BUILD --host=$CROSS --prefix=$W_PREFIX \
+--disable-memory-mapped-io --disable-libgdbm-compat --enable-shared --disable-static \
+--disable-nls --disable-rpath
+make -j$PNUM && make install-strip
+
+# libtool <checked>
 cd $W_BUILD/libtool && $W_SRC/libtool/configure --build=$BUILD --host=$CROSS \
 --prefix=$W_PREFIX --disable-static
 make && make install-strip
 
-# build without ogg, vorbis and FLAC support
+# libsndfile <checked>
+## build without ogg, vorbis and FLAC support
 cd $W_BUILD/libsndfile && $W_SRC/libsndfile/configure --build=$BUILD --host=$CROSS \
 --prefix=$W_PREFIX --disable-static --disable-sqlite --disable-alsa --disable-full-suite
 make && make install-strip
 
-
-# configure for installation in "/." directory
+# pulseaudio <checked>
 cd $W_BUILD/pulse && $W_SRC/pulse/configure --build=$BUILD --host=$CROSS --prefix=$W_PULSE \
---enable-waveout --enable-adrian-aec --with-speex --disable-nls --disable-rpath \
+--enable-waveout --enable-adrian-aec --disable-nls --disable-rpath \
 --disable-static --disable-memfd --disable-x11 --disable-tests --disable-oss-output \
 --disable-oss-wrapper --disable-coreaudio-output --disable-alsa --disable-esound \
 --disable-solaris --disable-glib2 --disable-gtk3 --disable-gsettings --disable-gconf \
@@ -104,8 +113,9 @@ cd $W_BUILD/pulse && $W_SRC/pulse/configure --build=$BUILD --host=$CROSS --prefi
 --disable-udev --disable-hal-compat --disable-ipv6 --disable-openssl \
 --disable-systemd-daemon --disable-systemd-login --disable-systemd-journal \
 --disable-manpages --disable-default-build-tests --disable-legacy-database-entry-format \
---disable-force-preopen --without-fftw --without-soxr \
-CFLAGS="-I$W_PREFIX/include -D__USE_MINGW_ANSI_STDIO" LDFLAGS=-L$W_PREFIX/lib PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig
+--disable-force-preopen --with-database=gdbm --without-fftw --without-speex --without-soxr \
+CFLAGS="-I$W_PREFIX/include -D__USE_MINGW_ANSI_STDIO=1 -fdebug-prefix-map=$W_SRC=." \
+LDFLAGS=-L$W_PREFIX/lib PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig
 make -j$PNUM && make install-strip
 
 cd $W_PULSE/bin
