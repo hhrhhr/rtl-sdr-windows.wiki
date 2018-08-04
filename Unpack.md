@@ -1,4 +1,4 @@
-````
+```shell
 cd $W_SRC
 
 # unpack
@@ -48,4 +48,4 @@ rmdir libshout/m4
 rmdir libshout/src/common/
 mv m4/ libshout/
 mv common/ libshout/src/
-````
+```
