@@ -69,7 +69,9 @@ cd $W_BUILD/libusb && $W_SRC/libusb/configure --build=$BUILD --host=$CROSS \
 --prefix=$W_PREFIX --disable-log --disable-static
 make -j$PNUM && make install-strip
 
-cd $W_BUILD/rtl-sdr && $W_SRC/rtl-sdr/configure --build=$BUILD --host=$CROSS --prefix=$W_PREFIX --disable-static CFLAGS=-I$W_PREFIX/include LDFLAGS=-L$W_PREFIX/lib LIBS=-lws2_32
+cd $W_BUILD/rtl-sdr && $W_SRC/rtl-sdr/configure --build=$BUILD --host=$CROSS \
+--prefix=$W_PREFIX --disable-static LIBUSB_CFLAGS=-I$W_PREFIX/include/libusb-1.0 \
+LIBUSB_LIBS="-L$W_PREFIX/lib -lusb-1.0" LIBS=-lws2_32
 make -j$PNUM && make install-strip
 
 # in-source build
