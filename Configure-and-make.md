@@ -10,7 +10,7 @@ cd $W_SRC/libconfig/ && autoreconf
 cd $W_SRC/libusb/ && ./bootstrap.sh
 cd $W_SRC/rtl-sdr && autoreconf -i
 
-cd $W_SRC/gdbm/ && autoreconf -i
+# cd $W_SRC/gdbm/ && autoreconf -i
 cd $W_SRC/libsndfile/ && ./autogen.sh
 # cd $W_SRC/pulse && NOCONFIGURE=1 ./bootstrap.sh
 
@@ -104,6 +104,7 @@ cd $W_BUILD/libsndfile && $W_SRC/libsndfile/configure --build=$BUILD --host=$CRO
 make && make install-strip
 
 # pulseaudio <checked>
+# --with-database=gdbm
 cd $W_BUILD/pulse && $W_SRC/pulse/configure --build=$BUILD --host=$CROSS --prefix=$W_PULSE \
 --enable-waveout --enable-adrian-aec --disable-nls --disable-rpath \
 --disable-static --disable-memfd --disable-x11 --disable-tests --disable-oss-output \
@@ -115,7 +116,7 @@ cd $W_BUILD/pulse && $W_SRC/pulse/configure --build=$BUILD --host=$CROSS --prefi
 --disable-udev --disable-hal-compat --disable-ipv6 --disable-openssl \
 --disable-systemd-daemon --disable-systemd-login --disable-systemd-journal \
 --disable-manpages --disable-default-build-tests --disable-legacy-database-entry-format \
---disable-force-preopen --with-database=gdbm --without-fftw --without-speex --without-soxr \
+--disable-force-preopen --with-database=simple --without-fftw --without-speex --without-soxr \
 CFLAGS="-I$W_PREFIX/include -D__USE_MINGW_ANSI_STDIO=1 -fdebug-prefix-map=$W_SRC=." \
 LDFLAGS=-L$W_PREFIX/lib PKG_CONFIG_PATH=$W_PREFIX/lib/pkgconfig
 make -j$PNUM && make install-strip
@@ -145,9 +146,10 @@ I'm not very strong in the Makefile-s, so it's just a step-by-step compilation. 
 cp $W_PATCH/syslog.h $W_PREFIX/include
 
 # make
+# without -DNFM -DWITH_MIRISDR -DWITH_SOAPYSDR
 cd $W_SRC/RTLSDR-Airband
 CCXX="$CROSS-g++ -O3 -I$W_PREFIX/include -I$W_PULSE/include -DDEBUG=0"
-COPT="-DWITH_RTLSDR -DNFM_ -DPULSE -DWITH_MIRISDR_ -DWITH_SOAPYSDR_"
+COPT="-DWITH_RTLSDR -DPULSE"
 CCLIBS="-pthread -L$W_PREFIX/lib -lconfig++ -lshout -lmp3lame -lrtlsdr -ldl -lfftw3f \
 -L$W_PULSE/lib -lpulse"
 
