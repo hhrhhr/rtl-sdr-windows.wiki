@@ -86,11 +86,11 @@ make && make install
 ```shell
 # out-of-source build
 
-# GDBM <checked>
-cd $W_BUILD/gdbm && $W_SRC/gdbm/configure ---build=$BUILD --host=$CROSS --prefix=$W_PREFIX \
---disable-memory-mapped-io --disable-libgdbm-compat --enable-shared --disable-static \
---disable-nls --disable-rpath
-make -j$PNUM && make install-strip
+# GDBM <not checked!!!>
+# cd $W_BUILD/gdbm && $W_SRC/gdbm/configure --build=$BUILD --host=$CROSS --prefix=$W_PREFIX \
+# --disable-memory-mapped-io --disable-libgdbm-compat --enable-shared --disable-static \
+# --disable-nls --disable-rpath
+# make -j$PNUM && make install-strip
 
 # libtool <checked>
 cd $W_BUILD/libtool && $W_SRC/libtool/configure --build=$BUILD --host=$CROSS \
