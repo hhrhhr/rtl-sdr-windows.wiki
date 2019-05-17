@@ -17,7 +17,7 @@ unzip -q $W_DL/rtl-sdr.zip
 unzip -q $W_DL/dlfcn-win32.zip
 unzip -q $W_DL/RTLSDR-Airband.zip
 
-tar xfz $W_DL/gdbm.tgz
+# tar xfz $W_DL/gdbm.tgz
 tar xfz $W_DL/libtool.tgz
 unzip -q $W_DL/libsndfile.zip
 tar xfv $W_DL/pulse.tgz
@@ -38,7 +38,7 @@ mv rtl-sdr-* rtl-sdr
 mv dlfcn-win32-* dlfcn-win32
 mv RTLSDR-Airband-* RTLSDR-Airband
 
-mv gdbm-* gdbm
+# mv gdbm-* gdbm
 mv libtool-* libtool
 mv libsndfile-* libsndfile
 mv pulseaudio-* pulse
